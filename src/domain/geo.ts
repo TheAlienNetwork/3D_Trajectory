@@ -96,8 +96,14 @@ export function tileGridMercatorBbox(
   }
 }
 
-/** In dev, use Vite proxy; in prod, same-origin `/tiles` or direct URL if CORS allows. */
+/**
+ * Tile URL for stitched imagery. Defaults to same-origin `/tiles/...` so `fetch` + canvas
+ * stitching stays CORS-safe (Esri tiles are often not readable cross-origin from JS).
+ * Vite `server` and `preview` proxy `/tiles` to Esri; production hosts should mirror that
+ * or set `VITE_TILE_URL_TEMPLATE` to a CORS-enabled template (`{z}` `{y}` `{x}`).
+ */
 export function defaultTileUrlTemplate(): string {
-  if (import.meta.env.DEV) return '/tiles/{z}/{y}/{x}'
-  return 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'
+  const fromEnv = (import.meta.env.VITE_TILE_URL_TEMPLATE as string | undefined)?.trim()
+  if (fromEnv) return fromEnv
+  return '/tiles/{z}/{y}/{x}'
 }

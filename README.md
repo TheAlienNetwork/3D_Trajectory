@@ -22,8 +22,10 @@ npm run preview
 
 ## Satellite tiles and CORS
 
-- **Development:** `vite.config.ts` proxies `/tiles/*` to Esri World Imagery so the browser does not hit cross-origin issues.
-- **Production:** either deploy with a similar reverse proxy for `/tiles`, or change `src/domain/geo.ts` `defaultTileUrlTemplate()` to a tile host that sends `Access-Control-Allow-Origin` for your domain.
+Tiles are stitched with `fetch` + canvas, so responses must be **same-origin or CORS-readable**. The app defaults to **`/tiles/{z}/{y}/{x}`** on your host.
+
+- **`npm run dev` / `npm run preview`:** `vite.config.ts` proxies `/tiles/*` to Esri World Imagery.
+- **Production:** add a reverse proxy (or edge rewrite) for `/tiles` → the same Esri `.../MapServer/tile` base URL, **or** set **`VITE_TILE_URL_TEMPLATE`** at build time to a template that includes `{z}`, `{y}`, `{x}` and allows CORS from your site.
 
 Show **Esri attribution** in the UI when using their imagery (see panel copy).
 

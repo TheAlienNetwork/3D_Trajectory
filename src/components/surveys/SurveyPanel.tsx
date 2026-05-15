@@ -273,7 +273,7 @@ export function SurveyPanel() {
           <a href="https://www.esri.com/" target="_blank" rel="noreferrer">
             attribution required
           </a>
-          . Dev server proxies <code>/tiles</code> to avoid CORS.
+          . Vite <code>dev</code> and <code>preview</code> proxy <code>/tiles</code> so stitched fetches stay same-origin (Esri direct URLs often fail CORS in the browser).
         </p>
       </section>
 
